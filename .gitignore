@@ -1,0 +1,30 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Local SQLite database & cache
+*.db
+*.db-wal
+*.db-shm
+
+# Logs & temp artifacts
+logs/
+*.log
+.DS_Store
+
+# Environment & credentials
+.env
+.env.*
+
+# Local agent/tooling directories
+.agents/
+.aws/
+.codex/
+.codex-attachments/

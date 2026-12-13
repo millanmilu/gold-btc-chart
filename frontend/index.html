@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gold & BTC Pro Chart — High-speed real-time spot XAU/USD & Bitcoin charting terminal with Bar Replay, SMC Pro, and full drawing tools." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Gold &amp; BTC Pro Chart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <script>
+      (function () {
+        try {
+          var t = 'dark';
+          var raw = localStorage.getItem('gold-btc-chart-store');
+          if (raw) {
+            var persisted = JSON.parse(raw)?.state?.theme;
+            if (persisted === 'light' || persisted === 'dark') t = persisted;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            t = 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root">
+      <div id="init-loader" style="display:flex;align-items:center;justify-content:center;height:100vh;background:#131722;color:#D1D4DC;font-family:sans-serif;flex-direction:column;gap:10px">
+        <div style="font-size:1.25rem;font-weight:700">Gold &amp; BTC Pro Chart</div>
+        <div style="font-size:0.82rem;color:#787B86">Loading chart engine…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

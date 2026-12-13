@@ -1,0 +1,304 @@
+/* Gold & BTC Pro Chart Terminal Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root, [data-theme="dark"] {
+  --bg-primary:   #07090F;
+  --bg-secondary: #0D111A;
+  --bg-card:      #131722;
+  --border:       rgba(148, 163, 184, 0.14);
+  --border-hover: rgba(250, 204, 21, 0.45);
+  --indigo:       #6366F1;
+  --amber:        #F59E0B;
+  --gold:         #FACC15;
+  --emerald:      #10B981;
+  --red:          #EF5350;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted:   #64748B;
+  --shell-bg:     #07090F;
+  --shell-text:   #F1F5F9;
+  --topbar-bg:    #0A0D14;
+  --main-bg:      #0B0E16;
+  --status-bg:    #07090F;
+}
+
+[data-theme="light"] {
+  --bg-primary:   #F1F5F9;
+  --bg-secondary: #FFFFFF;
+  --bg-card:      #FFFFFF;
+  --border:       rgba(15, 23, 42, 0.12);
+  --border-hover: rgba(99, 102, 241, 0.45);
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted:   #475569;
+  --shell-bg:     #F1F5F9;
+  --shell-text:   #0F172A;
+  --topbar-bg:    #FFFFFF;
+  --main-bg:      #FFFFFF;
+  --status-bg:    #E2E8F0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--shell-bg);
+  color: var(--shell-text);
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--main-bg);
+  position: relative;
+}
+
+.app-main > * {
+  min-height: 0;
+  width: 100%;
+}
+
+/* Header Bar */
+.pro-top-bar {
+  height: 44px;
+  flex-shrink: 0;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  z-index: 100;
+  position: relative;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.brand-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(245, 158, 11, 0.2));
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #FACC15;
+}
+
+[data-theme="light"] .brand-badge {
+  color: #B45309;
+  border-color: rgba(217, 119, 6, 0.4);
+  background: rgba(251, 191, 36, 0.18);
+}
+
+.brand-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.asset-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.asset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  font-size: 12px;
+}
+
+[data-theme="light"] .asset-pill {
+  background: #F8FAFC;
+}
+
+.asset-pill:hover {
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.asset-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.asset-pill-name {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.asset-pill-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.asset-pill-chg {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.keymap-trigger {
+  width: 30px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.keymap-trigger:hover {
+  color: var(--text-primary);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* Status Bar */
+.pro-status-bar {
+  height: 24px;
+  background: var(--status-bg);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle-btn:hover { color: var(--text-primary); }
+.theme-toggle-btn.active {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #fff;
+}
+
+/* Spinner & Scrollbars */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid rgba(99, 102, 241, 0.18);
+  border-top-color: var(--indigo);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.indicator-modal-list::-webkit-scrollbar { width: 8px; }
+.indicator-modal-list::-webkit-scrollbar-track { background: transparent; }
+.indicator-modal-list::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .brand-title { display: none; }
+  .asset-pill-chg { display: none; }
+  .status-clocks { display: none; }
+}
